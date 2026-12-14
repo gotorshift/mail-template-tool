@@ -721,7 +721,7 @@
                             <input type="text" id="verPadCc" value="" class="v-input" oninput="generate()">
                         </div>
                         <div class="check-item">
-                            <input type="checkbox" id="vupPadFace" onchange="generate()"> 打刻アプリ 顔認証
+                            <input type="checkbox" id="vupPadFace" onchange="generate()"> 顔認証
                             <input type="text" id="verPadFace" value="" class="v-input" oninput="generate()">
                         </div>
                 </div>
@@ -2273,7 +2273,7 @@ function generate() {
         if (isChked('vupPadCc') || isChked('vupPadFace')) {
             mail += `iPad版\n`;
             if (isChked('vupPadCc')) mail += `・カメレオンコード（${val('verPadCc')}）\n`;
-            if (isChked('vupPadFace')) mail += `・打刻アプリ 顔認証（${val('verPadFace')}）\n`;
+            if (isChked('vupPadFace')) mail += `・顔認証（${val('verPadFace')}）\n`;
             mail += `\n`;
         }
 
