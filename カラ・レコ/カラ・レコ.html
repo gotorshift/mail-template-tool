@@ -116,7 +116,7 @@
     <div class="tab" data-tab="lic" onclick="switchTab('lic')">ライセンス追加</div>
     <div class="tab" data-tab="renew" onclick="switchTab('renew')">契約更新</div>
     <div class="tab" data-tab="edu" onclick="switchTab('edu')">初回設定</div>
-    <div class="tab" data-tab="coloreco" onclick="switchTab('coloreco')">導入支援</div>
+    <div class="tab" data-tab="coloreco" onclick="switchTab('coloreco')">操作指導</div>
     <div class="tab" data-tab="useware" onclick="switchTab('useware')">ユースウェア</div>
     <div class="tab" data-tab="vacation" onclick="switchTab('vacation')">長期休暇通知</div>
     <div class="tab" data-tab="maintenance" onclick="switchTab('maintenance')">メンテナンス</div>
@@ -403,7 +403,7 @@
             </div>
         </div>
 
-        <!-- レイアウト：導入支援タブ -->
+        <!-- レイアウト：操作指導タブ -->
         <div id="panel-coloreco" class="hidden">
             <h2>依頼書PDFの取り込み</h2>
             <div class="form-group">
@@ -417,10 +417,10 @@
             <h2>用途切替</h2>
             <div class="radio-group">
                 <label class="radio-item">
-                    <input type="radio" name="colorecoMailType" value="notice" checked onchange="toggleColorecoFields(); generate();"> 導入支援案内
+                    <input type="radio" name="colorecoMailType" value="notice" checked onchange="toggleColorecoFields(); generate();"> 操作指導案内
                 </label>
                 <label class="radio-item">
-                    <input type="radio" name="colorecoMailType" value="followup" onchange="toggleColorecoFields(); generate();"> 導入支援後の返信
+                    <input type="radio" name="colorecoMailType" value="followup" onchange="toggleColorecoFields(); generate();"> 操作指導後の返信
                 </label>
             </div>
             <h2>契約内容</h2>
@@ -1059,7 +1059,7 @@ function switchTab(tabName) {
         'lic': 'ライセンス追加',
         'renew': '契約更新',
         'edu': '初回設定',
-        'coloreco': '導入支援',
+        'coloreco': '操作指導',
         'useware': 'ユースウェア',
         'vacation': '長期休暇通知',
         'maintenance': 'サーバーメンテナンス',
@@ -1347,7 +1347,7 @@ function generateColorecoFollowUpReply(cComp, cStaff, myName, auth, sysAuth) {
     mail += BASE_COMMON_SIGNATURE;
 
     return {
-        subject: `【カラ・レコ】導入支援後のご案内（${cComp}様）`,
+        subject: `【カラ・レコ】操作指導後のご案内（${cComp}様）`,
         mail: mail
     };
 }
@@ -1460,7 +1460,7 @@ function generate() {
         mail += `1．クイックスタートガイドの確認\n2．指定動画の視聴\n3．事前確認問題への回答\n\n`;
         mail += `各資料のURLや確認内容につきましては、\n添付の「ユースウェア会社様向け_資料一覧」に記載しておりますので、ご確認ください。\n\n`;
         mail += `事前課題では、カラ・レコの基本的な仕組みや操作の流れについてご理解いただくことを目的としております。\n`;
-        mail += `研修当日は、事前課題の内容を踏まえながら、製品仕様や導入支援の流れについてご説明いたします。\n\n`;
+        mail += `研修当日は、事前課題の内容を踏まえながら、製品仕様や操作指導の流れについてご説明いたします。\n\n`;
         mail += `――――――――――――――――――――\n\n`;
         mail += `以上が研修に関するご案内となります。\n研修内容や事前準備についてご不明な点がございましたら、お気軽にお問い合わせください。\n`;
         mail += `お忙しいところ恐れ入りますが、ご確認および事前準備にご協力いただけますと幸いです。\n\n`;
@@ -2799,7 +2799,7 @@ async function importColorecoPdf() {
             status.textContent = '入力できる項目を特定できませんでした。PDFの文字が鮮明か確認し、必要項目を手入力してください。';
         }
     } catch (error) {
-        console.error('導入支援PDFの読み取りに失敗しました。', error);
+        console.error('操作指導PDFの読み取りに失敗しました。', error);
         status.textContent = `PDFを読み取れませんでした。${error.message || 'ファイル形式や通信状態を確認してください。'}`;
     } finally {
         importButton.disabled = false;
