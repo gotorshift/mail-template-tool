@@ -22,6 +22,7 @@
         .top-bar {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 10px;
             padding: 12px 20px;
             background: #2c3e50;
@@ -67,6 +68,21 @@
         .tool-tab.active.tab-1 { border-bottom: 4px solid #0056b3; }
         .tool-tab.active.tab-2 { border-bottom: 4px solid #17a2b8; }
 
+        .help-url-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+            flex: 1 1 520px;
+            color: #fff;
+            font-size: 0.85em;
+        }
+        .help-url-form label { white-space: nowrap; font-weight: bold; }
+        .help-url-form input { flex: 1 1 180px; min-width: 0; padding: 6px; border: 1px solid #ccc; border-radius: 4px; }
+        .help-url-form button { padding: 6px 10px; cursor: pointer; border: 0; border-radius: 4px; }
+        .help-url-status { flex-basis: 100%; color: #fff; }
+        .help-url-status:empty { display: none; }
+
         .frame-area {
             flex: 1;
             position: relative;
@@ -102,6 +118,14 @@
             <button class="tool-tab tab-1 active" onclick="showTool(1, this)">カラ・レコ</button>
             <button class="tool-tab tab-2" onclick="showTool(2, this)">勤給解決</button>
         </div>
+        <form class="help-url-form" id="help-url-form">
+            <label for="help-url-input">オンラインヘルプ名称整形</label>
+            <input id="help-url-input" type="text" placeholder="オンラインヘルプのURL" autocomplete="off">
+            <button type="submit">変換</button>
+            <input id="help-url-output" type="text" aria-label="変換後のURL" placeholder="変換後のURL" readonly>
+            <button type="button" id="help-url-copy">コピー</button>
+            <span class="help-url-status" id="help-url-status" role="status"></span>
+        </form>
     </div>
 
     <div class="frame-area">
@@ -111,6 +135,58 @@
 </div>
 
 <script>
+    const helpUrlForm = document.getElementById('help-url-form');
+    const helpUrlInput = document.getElementById('help-url-input');
+    const helpUrlOutput = document.getElementById('help-url-output');
+    const helpUrlStatus = document.getElementById('help-url-status');
+
+    helpUrlInput.addEventListener('input', function() {
+        helpUrlOutput.value = '';
+        helpUrlStatus.textContent = '';
+    });
+
+    helpUrlForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        helpUrlOutput.value = '';
+        helpUrlStatus.textContent = '';
+        let url;
+        try {
+            url = new URL(helpUrlInput.value.trim());
+        } catch (error) {
+            helpUrlStatus.textContent = '有効なオンラインヘルプのURLを入力してください。';
+            return;
+        }
+        const id = url.searchParams.get('contentsId') || url.searchParams.get('id');
+        if (!['http:', 'https:'].includes(url.protocol) || url.hostname !== 'help.cckintai.com' ||
+            !/\/Detail\.aspx$/i.test(url.pathname) || !/^\d+$/.test(id || '')) {
+            helpUrlStatus.textContent = '記事のIDを含むオンラインヘルプのURLを入力してください。';
+            return;
+        }
+        url.search = '';
+        url.hash = '';
+        url.searchParams.set('id', id);
+        helpUrlOutput.value = url.href;
+    });
+
+    document.getElementById('help-url-copy').addEventListener('click', function() {
+        if (!helpUrlOutput.value) {
+            helpUrlStatus.textContent = '先にURLを変換してください。';
+            return;
+        }
+        helpUrlOutput.select();
+        let copied = false;
+        try {
+            copied = document.execCommand('copy');
+        } catch (error) {
+            console.warn('URLのコピーに失敗しました。', error);
+        }
+        if (copied) {
+            helpUrlStatus.textContent = 'コピーしました。';
+        } else {
+            helpUrlStatus.textContent = 'コピーできませんでした。変換後のURLを手動でコピーしてください。';
+        }
+    });
+
     // 2つ目以降のiframeは初回クリック時に読み込む(初期表示を軽くするため)
     var loaded = { 1: true, 2: false };
 
