@@ -2311,14 +2311,18 @@ function generate() {
             mail += `　下記のオンラインヘルプをご参照ください。\n`;
             mail += `　http://help.cckintai.com/shift/colorecocloud/Detail.aspx?id=3598\n\n`;
         }
-        if (isChked('vupTargetAppiPad')) {
-            mail += `◆打刻アプリ（iPad版）\n`;
+        if (isAppiPad || isMobile) {
+            const appleVersions = isAppiPad && isMobile ? 'iPad版・iPhone版' : isAppiPad ? 'iPad版' : 'iPhone版';
+            mail += `◆打刻アプリ（${appleVersions}）\n`;
             mail += `上記日時以降、App Storeに最新版のアプリケーションが公開されます。\n`;
             mail += `App Storeより手動でのアップデートを行っていただきますようお願いいたします。\n`;
             mail += `※自動更新設定を有効にしている場合は、手動でのアップデートは不要です。\n\n`;
         }
-        if (isChked('vupTargetMobile')) {
-            mail += `◆打刻アプリ（モバイル版）\n\n`;
+        if (isMobile) {
+            mail += `◆打刻アプリ（Android版）\n`;
+            mail += `上記日時以降、Google Playストアに最新版のアプリケーションが公開されます。\n`;
+            mail += `Google Playストアより手動でのアップデートを行っていただきますようお願いいたします。\n`;
+            mail += `※自動更新設定を有効にしている場合は、手動でのアップデートは不要です。\n\n`;
         }
 
         mail += `------------------------------------------------------------\n`;
