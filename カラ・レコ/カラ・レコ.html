@@ -2242,14 +2242,15 @@ function generate() {
         mail += `■ バージョンアップ時刻\n`;
         mail += `------------------------------------------------------------\n\n`;
 
-        if (isChked('vupTargetMng')) {       
-        mail += `管理画面               ${vMonthDay}（${vDayShort}）${mVupStart} ～\n`;
+        const timeLabelWidth = isLink ? 8 : 6;
+        if (isChked('vupTargetMng')) {
+        mail += `${'管理画面'.padEnd(timeLabelWidth, '　')}${vMonthDay}（${vDayShort}）${mVupStart} ～\n`;
         }
         if (isChked('vupTargetAppWin') || isChked('vupTargetAppiPad') || isChked('vupTargetMobile')) { 
-        mail += `タイムレコーダーアプリ ${vMonthDay}（${vDayShort}）${mAppStart} ～\n`;
+        mail += `${'打刻アプリ'.padEnd(timeLabelWidth, '　')}${vMonthDay}（${vDayShort}）${mAppStart} ～\n`;
         }
         if (isChked('vupTargetLink')) { 
-        mail += `自動連携アプリ         ${vMonthDay}（${vDayShort}）${mLinkStart} ～\n`;
+        mail += `${'自動連携アプリ'.padEnd(timeLabelWidth, '　')}${vMonthDay}（${vDayShort}）${mLinkStart} ～\n`;
         }
 
         mail += `※バージョンアップ時刻は前後する可能性がございます。\n\n`;
