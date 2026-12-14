@@ -1520,7 +1520,7 @@ function generate() {
         mail += ` ・契約期間：${val('startDate').replace(/-/g,'/') || "[開始日]"}～${val('endDate').replace(/-/g,'/') || "[終了日]"}（${getMonthDiff(val('startDate'), val('endDate'))+1} ヶ月）\n`;
         mail += `  ※納品月の翌月1日より契約スタートとなります。\n\n`;
 
-        mail += `操作教育の実施日および資料をお送りいたします。\n\n`;
+        mail += `操作指導の実施日および資料をお送りいたします。\n\n`;
         const visitMethodEl = document.querySelector('input[name="visitMethod"]:checked');
         const isWebVisit = visitMethodEl && visitMethodEl.value === 'web';
         if (isWebVisit) {
@@ -1543,9 +1543,9 @@ function generate() {
 
         mail += ` 【操作指導資料】\n`;
         mail += ` ${stepIdx = stepIdx + 1}）「カラ・レコ」操作指導までの流れ\n →本稼働までの流れとなります。\n\n`;
-        mail += ` ${stepIdx = stepIdx + 1}）カラ・レコ操作教育カリキュラムテンプレート\n →当日実施させていただく操作指導内容となります。\n\n`;
-        mail += ` ${stepIdx = stepIdx + 1}）カラ・レコ操作教育実施前確認シート\n`;
-        mail += ` →操作教育実施前にご準備いただく環境/情報のチェックシートとなります。\n  お手数ですが内容のご確認をお願いいたします。\n\n`;
+        mail += ` ${stepIdx = stepIdx + 1}）カラ・レコ操作指導カリキュラムテンプレート\n →当日実施させていただく操作指導内容となります。\n\n`;
+        mail += ` ${stepIdx = stepIdx + 1}）カラ・レコ操作指導実施前確認シート\n`;
+        mail += ` →操作指導実施前にご準備いただく環境/情報のチェックシートとなります。\n  お手数ですが内容のご確認をお願いいたします。\n\n`;
 
         if(hasAuth('faceWin') || hasAuth('faceIpad') || hasAuth('faceunknown')) {
             mail += ` ${stepIdx = stepIdx + 1}）顔登録時の注意点\n\n`
